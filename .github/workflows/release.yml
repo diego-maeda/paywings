@@ -43,4 +43,11 @@ jobs:
       - run: npm install --global npm@11
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npm publish
+      # Skip a version that is already on npm (for example after a manual first publish).
+      - run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "paywings@${VERSION}" version >/dev/null 2>&1; then
+            echo "paywings@${VERSION} is already on npm, skipping publish."
+          else
+            npm publish
+          fi
