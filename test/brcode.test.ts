@@ -53,3 +53,10 @@ test('formatBRL', () => {
   assert.equal(formatBRL(123456), 'R$ 1.234,56');
   assert.equal(formatBRL(5), 'R$ 0,05');
 });
+
+test('rejects codes with a missing CRC field, a malformed field or no Pix account', () => {
+  const withCrc = (body: string) => `${body}6304${crc16(`${body}6304`)}`;
+  assert.throws(() => parseBrCode(`000201${'0'.repeat(30)}`), /Missing CRC field/);
+  assert.throws(() => parseBrCode(withCrc('000201520400005303986XX99')), /Malformed field/);
+  assert.throws(() => parseBrCode(withCrc('00020152040000530398654040.005802BR5904Loja6009SAO PAULO')), /Missing merchant account/);
+});
