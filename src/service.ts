@@ -232,8 +232,10 @@ export function createPayWings(opts: PayWingsOptions = {}) {
   const timeZone = opts.timeZone ?? DEFAULT_TIME_ZONE;
   monthStart(new Date(), timeZone); // fails fast on an unknown zone name
   const db = new DatabaseSync(path);
-  if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
+  // Set the busy timeout first: switching to WAL needs a lock, and a second process
+  // opening the database at the same moment would otherwise fail with "database is locked".
   db.exec('PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON;');
+  if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
 
   // BEGIN IMMEDIATE takes the write lock up front, so policy checks and the debit
