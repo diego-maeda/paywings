@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/paywings-escuro.svg">
+    <img src="assets/logo/paywings-claro.svg" alt="PayWings" width="360">
+  </picture>
+</p>
+
 # PayWings (sandbox)
 
 [Read in English](README.md)

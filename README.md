@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/paywings-escuro.svg">
+    <img src="assets/logo/paywings-claro.svg" alt="PayWings" width="360">
+  </picture>
+</p>
+
 # PayWings
 
 Policy-governed payments for AI agents. Agents pay through MCP or the terminal, and only within rules their human owner sets.
